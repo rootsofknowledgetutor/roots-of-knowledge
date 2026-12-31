@@ -1,24 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import PayIcon, { type PayMethod } from "@/components/PayIcon";
+import { type PayMethod } from "@/components/PayIcon";
 import { eyebrow as baseEyebrow } from "@/lib/typography";
-import CardGiving from "./CardGiving";
 
 /**
- * Everything below the sponsorship chooser: the Stripe card section, the
- * "or sponsor another way" divider, the Venmo / Cash App / Check cards,
- * and the coming-soon modal for the credit-card button.
+ * Everything below the sponsorship chooser: the "Ways to sponsor" section
+ * with the Venmo / Cash App / Check cards.
  *
  * Venmo and Cash App are live (owner-confirmed 2026-12-31): their cards
- * show the handle and link straight to the app. Only the credit-card
- * button still opens the coming-soon modal.
+ * show the handle and link straight to the app.
+ *
+ * The credit-card button ("Powered by Stripe") and its coming-soon modal
+ * were removed at the owner's request (2026-12-31). The button still exists
+ * in CardGiving.tsx, unused, if card payments are ever wanted back.
  */
 
-type ModalInfo = { key: PayMethod; name: string };
-
 /** A payment app that is live: shows its handle and links straight to it. */
-type AppMethod = ModalInfo & { handle: string; url: string };
+type AppMethod = { key: PayMethod; name: string; handle: string; url: string };
 
 const appMethods: AppMethod[] = [
   { key: "venmo", name: "Venmo", handle: "@ROKT26", url: "https://venmo.com/u/ROKT26" },
@@ -33,7 +31,6 @@ const appMethods: AppMethod[] = [
 ];
 
 const lora = "var(--font-lora), Georgia, serif";
-const sans = "var(--font-source-sans), Arial, Helvetica, sans-serif";
 
 const eyebrow: React.CSSProperties = {
   ...baseEyebrow,
@@ -75,75 +72,9 @@ function AppDetailCard({ method }: { method: AppMethod }) {
   );
 }
 
-function GotItButton({ onClick }: { onClick: () => void }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <button
-      onClick={onClick}
-      style={{
-        border: "none",
-        cursor: "pointer",
-        background: hovered ? "#34693c" : "var(--color-rokt-accent)",
-        color: "var(--color-rokt-light)",
-        fontFamily: sans,
-        fontSize: "1.05rem",
-        fontWeight: 600,
-        padding: "0.85rem 2.25rem",
-        borderRadius: "999px",
-        transition: "background 0.15s ease",
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      Got it
-    </button>
-  );
-}
-
 export default function DonateMethods() {
-  const [modal, setModal] = useState<ModalInfo | null>(null);
-
-  // Close the modal on Escape.
-  useEffect(() => {
-    if (!modal) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setModal(null);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [modal]);
-
   return (
     <>
-      <CardGiving onClick={() => setModal({ key: "card", name: "Credit card sponsorship" })} />
-
-      {/* ============ DIVIDER ============ */}
-      <section style={{ padding: "0 2rem" }}>
-        <div
-          style={{
-            maxWidth: "820px",
-            margin: "0 auto",
-            display: "flex",
-            alignItems: "center",
-            gap: "1rem",
-          }}
-        >
-          <div style={{ flex: 1, height: "1px", background: "#e2d6bd" }} />
-          <span
-            style={{
-              fontSize: "0.85rem",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              fontWeight: 700,
-              color: "#a3906a",
-            }}
-          >
-            or sponsor another way
-          </span>
-          <div style={{ flex: 1, height: "1px", background: "#e2d6bd" }} />
-        </div>
-      </section>
-
       {/* ============ WAYS TO SPONSOR (Venmo + Cash App + Check) ============ */}
       <section style={{ padding: "2.5rem 2rem 4rem" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto" }}>
@@ -191,59 +122,6 @@ export default function DonateMethods() {
           </div>
         </div>
       </section>
-
-      {/* ============ COMING-SOON MODAL ============ */}
-      {modal && (
-        <div
-          onClick={() => setModal(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 200,
-            background: "rgba(59,42,20,0.55)",
-            backdropFilter: "blur(2px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "24px",
-            fontFamily: sans,
-            animation: "rokt-fade 0.18s ease both",
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="coming-soon-title"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              background: "var(--color-rokt-light)",
-              borderRadius: "20px",
-              maxWidth: "420px",
-              width: "100%",
-              padding: "2.5rem 2.25rem 2rem",
-              textAlign: "center",
-              boxShadow: "0 30px 70px rgba(0,0,0,0.35)",
-              animation: "rokt-pop 0.22s ease both",
-            }}
-          >
-            <div style={{ width: "76px", height: "76px", margin: "0 auto 1.25rem" }}>
-              <PayIcon method={modal.key} size={76} />
-            </div>
-            <h3
-              id="coming-soon-title"
-              style={{ fontFamily: lora, fontSize: "1.6rem", margin: "0 0 0.6rem", color: "#4a3318" }}
-            >
-              {modal.name} is coming soon
-            </h3>
-            <p style={{ fontSize: "1.05rem", lineHeight: 1.6, margin: "0 0 1.5rem", color: "#5a4a32" }}>
-              We&rsquo;re still setting this one up. In the meantime, you can sponsor right
-              now with <strong>Venmo</strong>, <strong>Cash App</strong>, or a{" "}
-              <strong>mailed check</strong> &mdash; see the details just above.
-            </p>
-            <GotItButton onClick={() => setModal(null)} />
-          </div>
-        </div>
-      )}
     </>
   );
 }

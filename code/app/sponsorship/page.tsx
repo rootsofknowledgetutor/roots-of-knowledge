@@ -7,7 +7,7 @@ import DonateMethods from "./DonateMethods";
 export const metadata: Metadata = {
   title: "Support Our Work — Roots of Knowledge Tutoring",
   description:
-    "Sponsor a young reader in an underserved Los Angeles community. Support free K–5 reading tutoring by Venmo, Cash App, mailed check, or credit card.",
+    "Sponsor a young reader in an underserved Los Angeles community. Support free K–5 reading tutoring by Venmo, Cash App, or mailed check.",
 };
 
 // Shared inline style fragments — same conventions as app/page.tsx

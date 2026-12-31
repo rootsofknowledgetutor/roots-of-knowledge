@@ -9,6 +9,15 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2026-12-31 — Credit card option removed from Sponsorship
+
+At the owner's request, the "Sponsor with Credit Card" button, its card-network
+badges and "Powered by Stripe" caption, the "or sponsor another way" divider
+below it, and the coming-soon popup it opened were all removed from
+`/sponsorship`. The page now offers Venmo, Cash App, and a mailed check only.
+`CardGiving.tsx` is left in the repo, unused, in case card payments (e.g. a
+Stripe Payment Link) are wanted later.
+
 ## 2026-12-31 — "Sponsor in a tap" logo buttons removed
 
 At the owner's request ("remove the Cash App and Venmo logo"), the whole
