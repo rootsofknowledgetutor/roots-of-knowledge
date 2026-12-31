@@ -9,6 +9,14 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2026-12-31 — "Sponsor in a tap" logo buttons removed
+
+At the owner's request ("remove the Cash App and Venmo logo"), the whole
+"Sponsor in a tap" section — the Venmo and Cash App logo buttons — was removed
+from `/sponsorship`. Venmo and Cash App are still offered through their boxes
+in "Ways to sponsor", which carry the same links. The logo artwork remains in
+`PayIcon.tsx` (still used by the credit-card coming-soon modal).
+
 ## 2026-12-31 — Venmo and Cash App made live on Sponsorship
 
 The owner supplied the handles: Venmo **@ROKT26**
