@@ -25,8 +25,8 @@ type ModalInfo = { key: PayMethod; name: string };
 const tapMethods: ModalInfo[] = [
   { key: "cashapp", name: "Cash App" },
   { key: "venmo", name: "Venmo" },
-  { key: "paypal", name: "PayPal" },
-  { key: "square", name: "Square" },
+  // PayPal and Square were removed at the owner's request (2026-12-31).
+  // Their icons still exist in PayIcon.tsx if they are ever wanted back.
 ];
 
 const lora = "var(--font-lora), Georgia, serif";
