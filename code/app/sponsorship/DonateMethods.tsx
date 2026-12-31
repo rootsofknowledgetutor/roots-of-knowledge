@@ -7,11 +7,11 @@ import CardGiving from "./CardGiving";
 
 /**
  * Everything below the sponsorship chooser: the Stripe card section, the
- * "or sponsor another way" divider, the Venmo / Cash App / Check cards, the
+ * "or sponsor another way" divider, the Check card, the
  * "Sponsor in a tap" app grid, and the shared coming-soon modal.
  *
- * Venmo and Cash App are live (owner-confirmed 2026-12-31): their cards
- * show the handle and link straight to the app. Only the credit-card
+ * Venmo and Cash App are live (owner-confirmed 2026-12-31): their
+ * "Sponsor in a tap" cards show the handle and link straight to the app. Only the credit-card
  * button still opens the coming-soon modal.
  */
 
@@ -103,31 +103,6 @@ function TapCard({ method }: { method: AppMethod }) {
   );
 }
 
-/** Dark card in "Ways to sponsor" for a live payment app. */
-function AppDetailCard({ method }: { method: AppMethod }) {
-  return (
-    <div style={darkCard}>
-      <h3 style={{ fontFamily: lora, fontSize: "1.5rem", margin: 0, color: "var(--color-rokt-light)" }}>
-        {method.name}
-      </h3>
-      <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: 1.55, opacity: 0.9 }}>
-        Send to:
-      </p>
-      <div style={{ fontSize: "1.12rem", fontWeight: 600, lineHeight: 1.3, overflowWrap: "anywhere" }}>
-        {method.handle}
-      </div>
-      <a
-        href={method.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ marginTop: "0.4rem", fontSize: "0.98rem", fontWeight: 600, color: "#e6b877" }}
-      >
-        Open {method.name}&nbsp;&rarr;
-      </a>
-    </div>
-  );
-}
-
 function GotItButton({ onClick }: { onClick: () => void }) {
   const [hovered, setHovered] = useState(false);
   return (
@@ -197,7 +172,7 @@ export default function DonateMethods() {
         </div>
       </section>
 
-      {/* ============ WAYS TO SPONSOR (Venmo + Cash App + Check) ============ */}
+      {/* ============ WAYS TO SPONSOR (Check) ============ */}
       <section style={{ padding: "2.5rem 2rem 1rem" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -217,14 +192,12 @@ export default function DonateMethods() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(230px, 100%), 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
               gap: "1.5rem",
+              maxWidth: "420px",
+              margin: "0 auto",
             }}
           >
-            {tapMethods.map((method) => (
-              <AppDetailCard key={method.key} method={method} />
-            ))}
-
             {/* Check by Mail */}
             <div style={darkCard}>
               <h3 style={{ fontFamily: lora, fontSize: "1.5rem", margin: 0, color: "var(--color-rokt-light)" }}>
@@ -333,7 +306,7 @@ export default function DonateMethods() {
             <p style={{ fontSize: "1.05rem", lineHeight: 1.6, margin: "0 0 1.5rem", color: "#5a4a32" }}>
               We&rsquo;re still setting this one up. In the meantime, you can sponsor right
               now with <strong>Venmo</strong>, <strong>Cash App</strong>, or a{" "}
-              <strong>mailed check</strong> &mdash; see the details just above.
+              <strong>mailed check</strong> &mdash; see the details on this page.
             </p>
             <GotItButton onClick={() => setModal(null)} />
           </div>
