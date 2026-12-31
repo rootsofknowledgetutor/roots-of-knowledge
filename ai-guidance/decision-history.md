@@ -9,6 +9,16 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2026-12-31 — Venmo and Cash App made live on Sponsorship
+
+The owner supplied the handles: Venmo **@ROKT26**
+(`https://venmo.com/u/ROKT26`) and Cash App **$rootsofknowledge**
+(`https://cash.app/$rootsofknowledge`). Both now appear as cards in "Ways to
+sponsor" beside Check by Mail, and their "Sponsor in a tap" buttons link
+straight to the app instead of opening the coming-soon modal. The credit-card
+button is the only thing that still opens that modal; its text now points to
+Venmo, Cash App, or a mailed check.
+
 ## 2026-12-31 — Zelle removed from Sponsorship
 
 At the owner's request, the Zelle box was removed from the "Ways to sponsor"

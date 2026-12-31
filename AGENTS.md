@@ -51,8 +51,9 @@ owner, and breaking them creates a legal or trust problem.
 - Section eyebrow labels come from **`code/lib/typography.ts`**. Import it;
   never redeclare the style locally (it used to be copy-pasted into six files
   and silently drifted apart).
-- The payment buttons on `/sponsorship` that open a "coming soon" modal are
-  **deliberate and owner-approved**. Don't hide or rewire them unless asked.
+- On `/sponsorship`, Venmo and Cash App link straight to the owner's
+  accounts. The credit-card button opens a "coming soon" modal, which is
+  **deliberate and owner-approved**. Don't hide or rewire it unless asked.
 - This version of Next.js may differ from your training data. Check
   `node_modules/next/dist/docs/` before using an unfamiliar API.
 
