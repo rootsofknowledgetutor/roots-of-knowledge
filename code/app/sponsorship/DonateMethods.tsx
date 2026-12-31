@@ -194,7 +194,7 @@ export default function DonateMethods() {
                 color: "#4a3318",
               }}
             >
-              Sponsor by Zelle or a mailed check
+              Sponsor by Venmo, Cash App, or a mailed check
             </h2>
           </div>
           <div
