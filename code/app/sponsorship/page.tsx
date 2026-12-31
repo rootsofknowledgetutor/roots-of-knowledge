@@ -7,7 +7,7 @@ import DonateMethods from "./DonateMethods";
 export const metadata: Metadata = {
   title: "Support Our Work — Roots of Knowledge Tutoring",
   description:
-    "Sponsor a young reader in an underserved Los Angeles community. Support free K–5 reading tutoring by Zelle, mailed check, credit card, or your favorite payment app.",
+    "Sponsor a young reader in an underserved Los Angeles community. Support free K–5 reading tutoring by mailed check, credit card, or your favorite payment app.",
 };
 
 // Shared inline style fragments — same conventions as app/page.tsx
@@ -109,7 +109,7 @@ export default function Donate() {
         <GiftChooser />
       </section>
 
-      {/* Card section, divider, Zelle/Check cards, app grid + coming-soon modal */}
+      {/* Card section, divider, Check card, app grid + coming-soon modal */}
       <DonateMethods />
 
       {/* ============ SHARE YOUR TIME (volunteer callout) ============ */}

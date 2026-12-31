@@ -9,6 +9,15 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2026-12-31 — Zelle removed from Sponsorship
+
+At the owner's request, the Zelle box was removed from the "Ways to sponsor"
+section of `/sponsorship`, leaving Check by Mail as the only card there. The
+coming-soon modal, which had pointed visitors to Zelle, now points to a mailed
+check only, and Zelle was dropped from the page's search description. The
+section heading had already been changed that day, also at the owner's
+request, to "Sponsor by Venmo, Cash App, or a mailed check".
+
 ## 2026-12-31 — PayPal and Square removed from Sponsorship
 
 At the owner's request, the PayPal and Square cards were removed from the

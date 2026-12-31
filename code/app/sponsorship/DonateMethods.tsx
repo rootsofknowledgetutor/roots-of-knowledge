@@ -7,7 +7,7 @@ import CardGiving from "./CardGiving";
 
 /**
  * Everything below the sponsorship chooser: the Stripe card section, the
- * "or sponsor another way" divider, the Zelle / Check cards, the
+ * "or sponsor another way" divider, the Check card, the
  * "Sponsor in a tap" app grid, and the shared coming-soon modal.
  *
  * One client component because the modal is opened from both the
@@ -35,15 +35,6 @@ const sans = "var(--font-source-sans), Arial, Helvetica, sans-serif";
 const eyebrow: React.CSSProperties = {
   ...baseEyebrow,
   color: "var(--color-rokt-accent)",
-};
-
-const detailLabel: React.CSSProperties = {
-  fontSize: "0.72rem",
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  color: "#e6b877",
-  fontWeight: 700,
-  minWidth: "52px",
 };
 
 const darkCard: React.CSSProperties = {
@@ -180,7 +171,7 @@ export default function DonateMethods() {
         </div>
       </section>
 
-      {/* ============ WAYS TO SPONSOR (Zelle + Check) ============ */}
+      {/* ============ WAYS TO SPONSOR (Check) ============ */}
       <section style={{ padding: "2.5rem 2rem 1rem" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -202,33 +193,10 @@ export default function DonateMethods() {
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
               gap: "1.5rem",
+              maxWidth: "420px",
+              margin: "0 auto",
             }}
           >
-            {/* Zelle */}
-            <div style={darkCard}>
-              <h3 style={{ fontFamily: lora, fontSize: "1.5rem", margin: 0, color: "var(--color-rokt-light)" }}>
-                Zelle
-              </h3>
-              <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: 1.55, opacity: 0.9 }}>
-                Send directly from your bank&rsquo;s Zelle to:
-              </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "0.15rem" }}>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
-                  <span style={detailLabel}>Phone</span>
-                  <span style={{ fontSize: "1.12rem", fontWeight: 600 }}>310-597-3810</span>
-                </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
-                  <span style={detailLabel}>Email</span>
-                  <span style={{ fontSize: "1.05rem", fontWeight: 600, wordBreak: "break-all" }}>
-                    rootsofknowledgetutor@gmail.com
-                  </span>
-                </div>
-              </div>
-              <p style={{ margin: "0.4rem 0 0", fontSize: "0.95rem", lineHeight: 1.5, opacity: 0.78 }}>
-                Add memo: <strong style={{ opacity: 1 }}>Roots of Knowledge Tutoring</strong>
-              </p>
-            </div>
-
             {/* Check by Mail */}
             <div style={darkCard}>
               <h3 style={{ fontFamily: lora, fontSize: "1.5rem", margin: 0, color: "var(--color-rokt-light)" }}>
@@ -336,8 +304,7 @@ export default function DonateMethods() {
             </h3>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.6, margin: "0 0 1.5rem", color: "#5a4a32" }}>
               We&rsquo;re still setting this one up. In the meantime, you can sponsor right
-              now through <strong>Zelle</strong> or a <strong>mailed check</strong>{" "}
-              &mdash; see the details just above.
+              now with a <strong>mailed check</strong> &mdash; see the details just above.
             </p>
             <GotItButton onClick={() => setModal(null)} />
           </div>
