@@ -109,7 +109,7 @@ export default function Donate() {
         <GiftChooser />
       </section>
 
-      {/* Card section, divider, Check card, app grid + coming-soon modal */}
+      {/* Card section, divider, Venmo/Cash App/Check cards, app grid + coming-soon modal */}
       <DonateMethods />
 
       {/* ============ SHARE YOUR TIME (volunteer callout) ============ */}
