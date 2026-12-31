@@ -7,24 +7,27 @@ import CardGiving from "./CardGiving";
 
 /**
  * Everything below the sponsorship chooser: the Stripe card section, the
- * "or sponsor another way" divider, the Zelle / Check cards, the
+ * "or sponsor another way" divider, the Venmo / Cash App / Check cards, the
  * "Sponsor in a tap" app grid, and the shared coming-soon modal.
  *
- * One client component because the modal is opened from both the
- * credit-card button and the tap cards.
- *
- * DEMO NOTE: all payment elements are currently visible so Carol can
- * review the full design. None of the digital methods are wired up —
- * they open the coming-soon modal. After her demo, hide whatever she
- * hasn't confirmed by removing entries from `tapMethods` and/or
- * rendering without <CardGiving /> (see CLAUDE.md constraints).
+ * Venmo and Cash App are live (owner-confirmed 2026-12-31): their cards
+ * show the handle and link straight to the app. Only the credit-card
+ * button still opens the coming-soon modal.
  */
 
 type ModalInfo = { key: PayMethod; name: string };
 
-const tapMethods: ModalInfo[] = [
-  { key: "cashapp", name: "Cash App" },
-  { key: "venmo", name: "Venmo" },
+/** A payment app that is live: shows its handle and links straight to it. */
+type AppMethod = ModalInfo & { handle: string; url: string };
+
+const tapMethods: AppMethod[] = [
+  { key: "venmo", name: "Venmo", handle: "@ROKT26", url: "https://venmo.com/u/ROKT26" },
+  {
+    key: "cashapp",
+    name: "Cash App",
+    handle: "$rootsofknowledge",
+    url: "https://cash.app/$rootsofknowledge",
+  },
   // PayPal and Square were removed at the owner's request (2026-12-31).
   // Their icons still exist in PayIcon.tsx if they are ever wanted back.
 ];
@@ -37,15 +40,6 @@ const eyebrow: React.CSSProperties = {
   color: "var(--color-rokt-accent)",
 };
 
-const detailLabel: React.CSSProperties = {
-  fontSize: "0.72rem",
-  letterSpacing: "0.14em",
-  textTransform: "uppercase",
-  color: "#e6b877",
-  fontWeight: 700,
-  minWidth: "52px",
-};
-
 const darkCard: React.CSSProperties = {
   background: "var(--color-rokt-dark)",
   color: "var(--color-rokt-light)",
@@ -56,21 +50,16 @@ const darkCard: React.CSSProperties = {
   gap: "0.85rem",
 };
 
-function TapCard({ method, onClick }: { method: ModalInfo; onClick: () => void }) {
+function TapCard({ method }: { method: AppMethod }) {
   const [hovered, setHovered] = useState(false);
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onClick();
-        }
-      }}
+    <a
+      href={method.url}
+      target="_blank"
+      rel="noopener noreferrer"
       style={{
         cursor: "pointer",
+        textDecoration: "none",
         background: "#fff",
         border: "1px solid #ead9bb",
         borderRadius: "16px",
@@ -94,6 +83,9 @@ function TapCard({ method, onClick }: { method: ModalInfo; onClick: () => void }
         <span style={{ fontFamily: lora, fontSize: "1.45rem", color: "#4a3318", lineHeight: 1.1 }}>
           {method.name}
         </span>
+        <span style={{ fontSize: "0.98rem", color: "#5a4a32", overflowWrap: "anywhere" }}>
+          {method.handle}
+        </span>
         <span
           style={{
             fontSize: "0.98rem",
@@ -107,6 +99,31 @@ function TapCard({ method, onClick }: { method: ModalInfo; onClick: () => void }
           Tap to sponsor&nbsp;&rarr;
         </span>
       </div>
+    </a>
+  );
+}
+
+/** Dark card in "Ways to sponsor" for a live payment app. */
+function AppDetailCard({ method }: { method: AppMethod }) {
+  return (
+    <div style={darkCard}>
+      <h3 style={{ fontFamily: lora, fontSize: "1.5rem", margin: 0, color: "var(--color-rokt-light)" }}>
+        {method.name}
+      </h3>
+      <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: 1.55, opacity: 0.9 }}>
+        Send to:
+      </p>
+      <div style={{ fontSize: "1.12rem", fontWeight: 600, lineHeight: 1.3, overflowWrap: "anywhere" }}>
+        {method.handle}
+      </div>
+      <a
+        href={method.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ marginTop: "0.4rem", fontSize: "0.98rem", fontWeight: 600, color: "#e6b877" }}
+      >
+        Open {method.name}&nbsp;&rarr;
+      </a>
     </div>
   );
 }
@@ -180,7 +197,7 @@ export default function DonateMethods() {
         </div>
       </section>
 
-      {/* ============ WAYS TO SPONSOR (Zelle + Check) ============ */}
+      {/* ============ WAYS TO SPONSOR (Venmo + Cash App + Check) ============ */}
       <section style={{ padding: "2.5rem 2rem 1rem" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -200,34 +217,13 @@ export default function DonateMethods() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(230px, 100%), 1fr))",
               gap: "1.5rem",
             }}
           >
-            {/* Zelle */}
-            <div style={darkCard}>
-              <h3 style={{ fontFamily: lora, fontSize: "1.5rem", margin: 0, color: "var(--color-rokt-light)" }}>
-                Zelle
-              </h3>
-              <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: 1.55, opacity: 0.9 }}>
-                Send directly from your bank&rsquo;s Zelle to:
-              </p>
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginTop: "0.15rem" }}>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
-                  <span style={detailLabel}>Phone</span>
-                  <span style={{ fontSize: "1.12rem", fontWeight: 600 }}>310-597-3810</span>
-                </div>
-                <div style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
-                  <span style={detailLabel}>Email</span>
-                  <span style={{ fontSize: "1.05rem", fontWeight: 600, wordBreak: "break-all" }}>
-                    rootsofknowledgetutor@gmail.com
-                  </span>
-                </div>
-              </div>
-              <p style={{ margin: "0.4rem 0 0", fontSize: "0.95rem", lineHeight: 1.5, opacity: 0.78 }}>
-                Add memo: <strong style={{ opacity: 1 }}>Roots of Knowledge Tutoring</strong>
-              </p>
-            </div>
+            {tapMethods.map((method) => (
+              <AppDetailCard key={method.key} method={method} />
+            ))}
 
             {/* Check by Mail */}
             <div style={darkCard}>
@@ -286,7 +282,7 @@ export default function DonateMethods() {
           }}
         >
           {tapMethods.map((method) => (
-            <TapCard key={method.key} method={method} onClick={() => setModal(method)} />
+            <TapCard key={method.key} method={method} />
           ))}
         </div>
       </section>
@@ -336,8 +332,8 @@ export default function DonateMethods() {
             </h3>
             <p style={{ fontSize: "1.05rem", lineHeight: 1.6, margin: "0 0 1.5rem", color: "#5a4a32" }}>
               We&rsquo;re still setting this one up. In the meantime, you can sponsor right
-              now through <strong>Zelle</strong> or a <strong>mailed check</strong>{" "}
-              &mdash; see the details just above.
+              now with <strong>Venmo</strong>, <strong>Cash App</strong>, or a{" "}
+              <strong>mailed check</strong> &mdash; see the details just above.
             </p>
             <GotItButton onClick={() => setModal(null)} />
           </div>
