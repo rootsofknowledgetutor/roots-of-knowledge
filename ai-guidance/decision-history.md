@@ -9,6 +9,13 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2026-12-31 — PayPal and Square removed from Sponsorship
+
+At the owner's request, the PayPal and Square cards were removed from the
+"Sponsor in a tap" section of `/sponsorship`. Cash App and Venmo remain, still
+opening the coming-soon modal. The icons are kept in `PayIcon.tsx` in case
+they are wanted back.
+
 ## 2026-10-30 — Repository handed over to the owner
 
 The repository moved from the developer's personal GitHub account to the
