@@ -52,8 +52,9 @@ owner, and breaking them creates a legal or trust problem.
   never redeclare the style locally (it used to be copy-pasted into six files
   and silently drifted apart).
 - On `/sponsorship`, Venmo and Cash App link straight to the owner's
-  accounts. The credit-card button opens a "coming soon" modal, which is
-  **deliberate and owner-approved**. Don't hide or rewire it unless asked.
+  accounts, and Check by Mail is the third option. There is **no credit-card
+  option** — the owner removed it (2026-12-31). Don't add one back unless
+  asked; `CardGiving.tsx` is kept, unused, for that day.
 - This version of Next.js may differ from your training data. Check
   `node_modules/next/dist/docs/` before using an unfamiliar API.
 
