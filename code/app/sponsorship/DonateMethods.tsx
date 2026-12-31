@@ -7,8 +7,8 @@ import CardGiving from "./CardGiving";
 
 /**
  * Everything below the sponsorship chooser: the Stripe card section, the
- * "or sponsor another way" divider, the Venmo / Cash App / Check cards, the
- * "Sponsor in a tap" app grid, and the shared coming-soon modal.
+ * "or sponsor another way" divider, the Venmo / Cash App / Check cards,
+ * and the coming-soon modal for the credit-card button.
  *
  * Venmo and Cash App are live (owner-confirmed 2026-12-31): their cards
  * show the handle and link straight to the app. Only the credit-card
@@ -20,7 +20,7 @@ type ModalInfo = { key: PayMethod; name: string };
 /** A payment app that is live: shows its handle and links straight to it. */
 type AppMethod = ModalInfo & { handle: string; url: string };
 
-const tapMethods: AppMethod[] = [
+const appMethods: AppMethod[] = [
   { key: "venmo", name: "Venmo", handle: "@ROKT26", url: "https://venmo.com/u/ROKT26" },
   {
     key: "cashapp",
@@ -49,59 +49,6 @@ const darkCard: React.CSSProperties = {
   flexDirection: "column",
   gap: "0.85rem",
 };
-
-function TapCard({ method }: { method: AppMethod }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <a
-      href={method.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      style={{
-        cursor: "pointer",
-        textDecoration: "none",
-        background: "#fff",
-        border: "1px solid #ead9bb",
-        borderRadius: "16px",
-        padding: "2rem",
-        display: "flex",
-        alignItems: "center",
-        gap: "1.4rem",
-        boxShadow: hovered
-          ? "0 14px 32px rgba(107,74,43,0.16)"
-          : "0 8px 22px rgba(107,74,43,0.08)",
-        transform: hovered ? "translateY(-3px)" : "none",
-        transition: "transform 0.15s ease, box-shadow 0.15s ease",
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      <div style={{ flex: "none", width: "72px", height: "72px" }}>
-        <PayIcon method={method.key} size={72} />
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: "0.25rem", minWidth: 0 }}>
-        <span style={{ fontFamily: lora, fontSize: "1.45rem", color: "#4a3318", lineHeight: 1.1 }}>
-          {method.name}
-        </span>
-        <span style={{ fontSize: "0.98rem", color: "#5a4a32", overflowWrap: "anywhere" }}>
-          {method.handle}
-        </span>
-        <span
-          style={{
-            fontSize: "0.98rem",
-            color: "var(--color-rokt-accent)",
-            fontWeight: 600,
-            display: "flex",
-            alignItems: "center",
-            gap: "0.35rem",
-          }}
-        >
-          Tap to sponsor&nbsp;&rarr;
-        </span>
-      </div>
-    </a>
-  );
-}
 
 /** Dark card in "Ways to sponsor" for a live payment app. */
 function AppDetailCard({ method }: { method: AppMethod }) {
@@ -198,7 +145,7 @@ export default function DonateMethods() {
       </section>
 
       {/* ============ WAYS TO SPONSOR (Venmo + Cash App + Check) ============ */}
-      <section style={{ padding: "2.5rem 2rem 1rem" }}>
+      <section style={{ padding: "2.5rem 2rem 4rem" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
             <span style={eyebrow}>Ways to sponsor</span>
@@ -221,7 +168,7 @@ export default function DonateMethods() {
               gap: "1.5rem",
             }}
           >
-            {tapMethods.map((method) => (
+            {appMethods.map((method) => (
               <AppDetailCard key={method.key} method={method} />
             ))}
 
@@ -242,48 +189,6 @@ export default function DonateMethods() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ============ SPONSOR IN A TAP ============ */}
-      <section style={{ padding: "2.5rem 2rem 4rem" }}>
-        <div style={{ maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
-          <span style={eyebrow}>Sponsor in a tap</span>
-          <h2
-            style={{
-              fontFamily: lora,
-              fontSize: "2rem",
-              lineHeight: 1.2,
-              margin: "0.6rem 0 0.5rem",
-              color: "#4a3318",
-            }}
-          >
-            Sponsor from your favorite app
-          </h2>
-          <p
-            style={{
-              fontSize: "1.1rem",
-              lineHeight: 1.6,
-              margin: "0 auto 2.25rem",
-              color: "#5a4a32",
-              maxWidth: "560px",
-            }}
-          >
-            Tap any app below to sponsor in seconds.
-          </p>
-        </div>
-        <div
-          style={{
-            maxWidth: "820px",
-            margin: "0 auto",
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
-            gap: "1.5rem",
-          }}
-        >
-          {tapMethods.map((method) => (
-            <TapCard key={method.key} method={method} />
-          ))}
         </div>
       </section>
 
