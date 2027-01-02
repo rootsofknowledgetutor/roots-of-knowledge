@@ -6,7 +6,7 @@ import CardGiving from "./CardGiving";
 
 /**
  * The "Ways to sponsor" section
- * with the credit-card button and the Venmo / Cash App / Check cards.
+ * with the credit-card button and the Venmo / Cash App cards.
  *
  * Venmo and Cash App are live (owner-confirmed 2026-12-31): their cards
  * show the handle and link straight to the app.
@@ -76,7 +76,7 @@ function AppDetailCard({ method }: { method: AppMethod }) {
 export default function DonateMethods() {
   return (
     <>
-      {/* ============ WAYS TO SPONSOR (Card + Venmo + Cash App + Check) ============ */}
+      {/* ============ WAYS TO SPONSOR (Card + Venmo + Cash App) ============ */}
       <section style={{ padding: "3.75rem 2rem 4rem" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -90,7 +90,7 @@ export default function DonateMethods() {
                 color: "#4a3318",
               }}
             >
-              Sponsor by credit card, Venmo, Cash App, or a mailed check
+              Sponsor by credit card, Venmo, or Cash App
             </h2>
           </div>
 
@@ -106,23 +106,6 @@ export default function DonateMethods() {
             {appMethods.map((method) => (
               <AppDetailCard key={method.key} method={method} />
             ))}
-
-            {/* Check by Mail */}
-            <div style={darkCard}>
-              <h3 style={{ fontFamily: lora, fontSize: "1.5rem", margin: 0, color: "var(--color-rokt-light)" }}>
-                Check by Mail
-              </h3>
-              <p style={{ margin: 0, fontSize: "1.02rem", lineHeight: 1.55, opacity: 0.9 }}>
-                Make your check payable to:
-              </p>
-              <div style={{ fontSize: "1.12rem", fontWeight: 600, lineHeight: 1.3 }}>
-                Roots of Knowledge Tutoring
-              </div>
-              <p style={{ margin: "0.4rem 0 0", fontSize: "0.98rem", lineHeight: 1.55, opacity: 0.85 }}>
-                Call <strong style={{ opacity: 1 }}>424-295-4020</strong>{" "}
-                and we&rsquo;ll gladly share our mailing address.
-              </p>
-            </div>
           </div>
         </div>
       </section>
