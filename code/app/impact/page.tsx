@@ -31,7 +31,6 @@ export default function Impact() {
     <PlaceholderPage
       eyebrowText="Our Impact"
       title="Young readers, growing every week"
-      blurb="We're gathering the stories, results, and milestones from our students and families to share here. The best way to see our impact right now? Ask us about it."
       contactPrompt="We're happy to share what's happening in our tutoring sessions and how children are progressing."
       emailSubject="Impact inquiry — Roots of Knowledge Tutoring"
     >
