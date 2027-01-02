@@ -5,7 +5,7 @@ import { eyebrow as baseEyebrow } from "@/lib/typography";
 import CardGiving from "./CardGiving";
 
 /**
- * Everything below the sponsorship chooser: the "Ways to sponsor" section
+ * The "Ways to sponsor" section
  * with the credit-card button and the Venmo / Cash App / Check cards.
  *
  * Venmo and Cash App are live (owner-confirmed 2026-12-31): their cards
@@ -77,7 +77,7 @@ export default function DonateMethods() {
   return (
     <>
       {/* ============ WAYS TO SPONSOR (Card + Venmo + Cash App + Check) ============ */}
-      <section style={{ padding: "2.5rem 2rem 4rem" }}>
+      <section style={{ padding: "3.75rem 2rem 4rem" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
             <span style={eyebrow}>Ways to sponsor</span>

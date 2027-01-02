@@ -9,6 +9,13 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2027-01-01 — Suggested amounts removed from Sponsorship
+
+At the owner's request, the whole "Pick an amount to get started" section and
+its $25 / $50 / $100 / Other buttons were removed from `/sponsorship`. They
+were only suggestions and never set the amount paid. `GiftChooser.tsx` was
+deleted; it can be recovered from git history.
+
 ## 2027-01-01 — Monthly sponsorship removed
 
 At the owner's request, the One-time / Monthly toggle and the $30 and $60
