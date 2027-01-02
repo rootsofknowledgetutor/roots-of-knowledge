@@ -7,7 +7,7 @@ import DonateMethods from "./DonateMethods";
 export const metadata: Metadata = {
   title: "Support Our Work — Roots of Knowledge Tutoring",
   description:
-    "Sponsor a young reader in an underserved Los Angeles community. Support free K–5 reading tutoring by Venmo, Cash App, or mailed check.",
+    "Sponsor a young reader in an underserved Los Angeles community. Support free K–5 reading tutoring by credit card, Venmo, Cash App, or mailed check.",
 };
 
 // Shared inline style fragments — same conventions as app/page.tsx
@@ -102,8 +102,7 @@ export default function Donate() {
               maxWidth: "520px",
             }}
           >
-            A suggested amount to guide your sponsorship — once, or every
-            month.
+            A suggested amount to guide your sponsorship.
           </p>
         </div>
         <GiftChooser />
