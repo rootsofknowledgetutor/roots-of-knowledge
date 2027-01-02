@@ -9,6 +9,12 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2027-01-01 — Monthly sponsorship removed
+
+At the owner's request, the One-time / Monthly toggle and the $30 and $60
+monthly amounts were removed from `/sponsorship`. The page now offers one-time
+amounts only.
+
 ## 2027-01-01 — Credit card option brought back with a live Stripe link
 
 The owner supplied a Stripe Payment Link

@@ -102,8 +102,7 @@ export default function Donate() {
               maxWidth: "520px",
             }}
           >
-            A suggested amount to guide your sponsorship — once, or every
-            month.
+            A suggested amount to guide your sponsorship.
           </p>
         </div>
         <GiftChooser />
