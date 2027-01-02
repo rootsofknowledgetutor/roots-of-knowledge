@@ -20,7 +20,7 @@ const testimonials = [
   {
     quote:
       "Ms. Bluee created a supportive and encouraging learning environment and genuinely cared about my daughter’s success. She made a meaningful impact on my daughter’s learning experience, and I would love for her to continue tutoring my daughter in the future.",
-    name: "LaJuana Ducan",
+    name: "LaJuana",
   },
 ];
 
