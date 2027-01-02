@@ -2,17 +2,18 @@
 
 import { type PayMethod } from "@/components/PayIcon";
 import { eyebrow as baseEyebrow } from "@/lib/typography";
+import CardGiving from "./CardGiving";
 
 /**
  * Everything below the sponsorship chooser: the "Ways to sponsor" section
- * with the Venmo / Cash App / Check cards.
+ * with the credit-card button and the Venmo / Cash App / Check cards.
  *
  * Venmo and Cash App are live (owner-confirmed 2026-12-31): their cards
  * show the handle and link straight to the app.
  *
- * The credit-card button ("Powered by Stripe") and its coming-soon modal
- * were removed at the owner's request (2026-12-31). The button still exists
- * in CardGiving.tsx, unused, if card payments are ever wanted back.
+ * The credit-card button (CardGiving.tsx) links to the owner's Stripe
+ * Payment Link. It was removed on 2026-12-31 and brought back on 2027-01-01,
+ * when the owner supplied the link.
  */
 
 /** A payment app that is live: shows its handle and links straight to it. */
@@ -75,7 +76,7 @@ function AppDetailCard({ method }: { method: AppMethod }) {
 export default function DonateMethods() {
   return (
     <>
-      {/* ============ WAYS TO SPONSOR (Venmo + Cash App + Check) ============ */}
+      {/* ============ WAYS TO SPONSOR (Card + Venmo + Cash App + Check) ============ */}
       <section style={{ padding: "2.5rem 2rem 4rem" }}>
         <div style={{ maxWidth: "820px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "2rem" }}>
@@ -89,9 +90,12 @@ export default function DonateMethods() {
                 color: "#4a3318",
               }}
             >
-              Sponsor by Venmo, Cash App, or a mailed check
+              Sponsor by credit card, Venmo, Cash App, or a mailed check
             </h2>
           </div>
+
+          <CardGiving />
+
           <div
             style={{
               display: "grid",

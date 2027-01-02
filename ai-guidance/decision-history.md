@@ -9,6 +9,14 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2027-01-01 — Credit card option brought back with a live Stripe link
+
+The owner supplied a Stripe Payment Link
+(`https://buy.stripe.com/5kQcMY5W79bdfRxag0cwg01`) and asked for it on
+`/sponsorship`. The "Sponsor with Credit Card" button returned, now inside
+"Ways to sponsor", linking straight to Stripe. The link takes a one-time
+payment of any amount. This reverses the removal recorded below.
+
 ## 2026-12-31 — Credit card option removed from Sponsorship
 
 At the owner's request, the "Sponsor with Credit Card" button, its card-network

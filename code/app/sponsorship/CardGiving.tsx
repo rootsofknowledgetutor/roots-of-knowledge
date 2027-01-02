@@ -7,11 +7,12 @@ import { useState } from "react";
  * "Sponsor with Credit Card" button, accepted-network badges, and a
  * "Powered by Stripe" caption.
  *
- * Stripe checkout isn't wired up yet (pending Carol's confirmation —
- * see CLAUDE.md), so the button takes an onClick that opens the shared
- * coming-soon modal. When Stripe is live, swap the button for a link
- * to the real checkout URL.
+ * Links to the owner's Stripe Payment Link (supplied 2027-01-01), a one-time
+ * payment where the sponsor types in the amount. To change where card
+ * sponsorships go, change STRIPE_URL.
  */
+
+const STRIPE_URL = "https://buy.stripe.com/5kQcMY5W79bdfRxag0cwg01";
 
 const sans = "var(--font-source-sans), Arial, Helvetica, sans-serif";
 
@@ -28,11 +29,11 @@ const badgeBase: React.CSSProperties = {
   fontSize: "0.72rem",
 };
 
-export default function CardGiving({ onClick }: { onClick: () => void }) {
+export default function CardGiving() {
   const [hovered, setHovered] = useState(false);
 
   return (
-    <section style={{ padding: "1.25rem 2rem 2.5rem" }}>
+    <div style={{ padding: "0 0 2.5rem" }}>
       <div
         style={{
           maxWidth: "520px",
@@ -43,11 +44,12 @@ export default function CardGiving({ onClick }: { onClick: () => void }) {
           gap: "1rem",
         }}
       >
-        <button
-          onClick={onClick}
+        <a
+          href={STRIPE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
-            cursor: "pointer",
-            border: "none",
+            textDecoration: "none",
             width: "100%",
             maxWidth: "460px",
             background: hovered ? "#34693c" : "var(--color-rokt-accent)",
@@ -73,7 +75,7 @@ export default function CardGiving({ onClick }: { onClick: () => void }) {
             <rect x="2" y="8.5" width="20" height="3.2" fill="#fdf6ec" />
           </svg>
           Sponsor with Credit Card
-        </button>
+        </a>
 
         {/* Accepted networks */}
         <div
@@ -98,13 +100,12 @@ export default function CardGiving({ onClick }: { onClick: () => void }) {
             AMEX
           </span>
           <span style={{ ...badgeBase, fontWeight: 700, color: "#111" }}>Apple&nbsp;Pay</span>
-          <span style={{ ...badgeBase, fontWeight: 700, color: "#111" }}>Google&nbsp;Pay</span>
         </div>
 
         <span style={{ fontSize: "0.8rem", color: "#9c8a68", letterSpacing: "0.01em" }}>
           Powered by <strong style={{ color: "#635BFF", fontWeight: 700 }}>Stripe</strong>
         </span>
       </div>
-    </section>
+    </div>
   );
 }
