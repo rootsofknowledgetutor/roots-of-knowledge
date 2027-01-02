@@ -22,6 +22,7 @@ export default function PlaceholderPage({
   blurb,
   contactPrompt,
   emailSubject,
+  children,
 }: {
   eyebrowText: string;
   title: string;
@@ -30,6 +31,8 @@ export default function PlaceholderPage({
   contactPrompt: string;
   /** Prefilled subject line for the mailto link, e.g. "Enrollment inquiry" */
   emailSubject: string;
+  /** Optional sections shown between the intro and the contact card. */
+  children?: React.ReactNode;
 }) {
   return (
     <div
@@ -76,6 +79,8 @@ export default function PlaceholderPage({
           </p>
         </div>
       </section>
+
+      {children}
 
       {/* ============ REACH OUT CARD ============ */}
       <section style={{ background: "var(--color-rokt-light)", padding: "3.5rem 2rem 5rem" }}>
