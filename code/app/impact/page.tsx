@@ -17,6 +17,11 @@ const testimonials = [
       "One of Ms. Carol’s greatest strengths is her ability to recognize that every child learns differently. Rather than using a one-size-fits-all approach, she takes the time to identify each student’s individual strengths, areas for improvement, and unique learning style. She then develops personalized strategies and lesson plans designed to help each child reach their full academic potential.",
     name: "Christina White",
   },
+  {
+    quote:
+      "Ms. Bluee created a supportive and encouraging learning environment and genuinely cared about my daughter’s success. She made a meaningful impact on my daughter’s learning experience, and I would love for her to continue tutoring my daughter in the future.",
+    name: "LaJuana Ducan",
+  },
 ];
 
 // Still built on the contact-first placeholder (2026-07-12), now with
