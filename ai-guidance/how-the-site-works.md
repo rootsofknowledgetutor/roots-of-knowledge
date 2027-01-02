@@ -41,7 +41,7 @@ stub. When one gets a full design, its `page.tsx` simply stops importing
 `PlaceholderPage`.
 
 The Sponsorship page is split into parts because it is interactive:
-`GiftChooser.tsx` (amount picker), `CardGiving.tsx` (card section),
+`CardGiving.tsx` (card section),
 `DonateMethods.tsx` (payment methods and the coming-soon modal). Those
 filenames still use the old "Donate/Gift" vocabulary internally — that is
 historical, and invisible to visitors. All user-facing copy is sponsorship

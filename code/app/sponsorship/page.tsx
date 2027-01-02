@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import HoverLink from "@/components/HoverLink";
 import { eyebrow as baseEyebrow } from "@/lib/typography";
-import GiftChooser from "./GiftChooser";
 import DonateMethods from "./DonateMethods";
 
 export const metadata: Metadata = {
@@ -76,35 +75,6 @@ export default function Donate() {
             need it most.
           </p>
         </div>
-      </section>
-
-      {/* ============ CHOOSE YOUR SPONSORSHIP ============ */}
-      <section style={{ padding: "3.75rem 2rem 2rem" }}>
-        <div style={{ maxWidth: "780px", margin: "0 auto", textAlign: "center" }}>
-          <h2
-            style={{
-              fontFamily: lora,
-              fontSize: "2.1rem",
-              lineHeight: 1.2,
-              margin: "0 0 0.5rem",
-              color: "#4a3318",
-            }}
-          >
-            Pick an amount to get started
-          </h2>
-          <p
-            style={{
-              fontSize: "1.1rem",
-              lineHeight: 1.6,
-              margin: "0 auto",
-              color: "#5a4a32",
-              maxWidth: "520px",
-            }}
-          >
-            A suggested amount to guide your sponsorship.
-          </p>
-        </div>
-        <GiftChooser />
       </section>
 
       {/* Card section, divider, Venmo/Cash App/Check cards, app grid + coming-soon modal */}
