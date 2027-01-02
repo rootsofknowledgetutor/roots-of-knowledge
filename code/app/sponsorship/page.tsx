@@ -58,6 +58,29 @@ export default function Donate() {
           >
             Every sponsorship helps a child find their words
           </h1>
+          {/* Owner's own wording (2027-01-01) — don't paraphrase. */}
+          <p
+            style={{
+              fontSize: "1.2rem",
+              lineHeight: 1.65,
+              margin: 0,
+              color: "#3b2a14",
+              textWrap: "pretty",
+            }}
+          >
+            Every child deserves the opportunity to succeed, regardless of their
+            family&rsquo;s financial circumstances. By sponsoring a child through
+            Roots of Knowledge Tutoring LLC (ROKT), you help provide free,
+            high-quality reading tutoring to children in underserved communities
+            who might otherwise go without academic support. Your generosity
+            helps cover the cost of personalized instruction, educational
+            materials, and learning resources while strengthening literacy
+            skills, building self-confidence, and nurturing a lifelong love of
+            learning. Together, we can break down educational barriers and
+            empower children to reach their full potential. No sponsorship is too
+            small to make a meaningful difference. Invest in a child today and
+            help create a brighter tomorrow&mdash;one reader at a time.
+          </p>
           <p
             style={{
               fontFamily: lora,
