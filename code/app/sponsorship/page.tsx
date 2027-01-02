@@ -81,13 +81,12 @@ export default function Donate() {
       {/* ============ CHOOSE YOUR SPONSORSHIP ============ */}
       <section style={{ padding: "3.75rem 2rem 2rem" }}>
         <div style={{ maxWidth: "780px", margin: "0 auto", textAlign: "center" }}>
-          <span style={eyebrow}>Choose your sponsorship</span>
           <h2
             style={{
               fontFamily: lora,
               fontSize: "2.1rem",
               lineHeight: 1.2,
-              margin: "0.6rem 0 0.5rem",
+              margin: "0 0 0.5rem",
               color: "#4a3318",
             }}
           >
