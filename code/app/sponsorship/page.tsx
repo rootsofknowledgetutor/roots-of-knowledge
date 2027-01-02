@@ -6,7 +6,7 @@ import DonateMethods from "./DonateMethods";
 export const metadata: Metadata = {
   title: "Support Our Work — Roots of Knowledge Tutoring",
   description:
-    "Sponsor a young reader in an underserved Los Angeles community. Support free K–5 reading tutoring by credit card, Venmo, Cash App, or mailed check.",
+    "Sponsor a young reader in an underserved Los Angeles community. Support free K–5 reading tutoring by credit card, Venmo, or Cash App.",
 };
 
 // Shared inline style fragments — same conventions as app/page.tsx
@@ -84,7 +84,7 @@ export default function Donate() {
         </div>
       </section>
 
-      {/* Card section, divider, Venmo/Cash App/Check cards, app grid + coming-soon modal */}
+      {/* Card section, divider, Venmo/Cash App cards, app grid + coming-soon modal */}
       <DonateMethods />
 
       {/* ============ SHARE YOUR TIME (volunteer callout) ============ */}

@@ -52,7 +52,8 @@ owner, and breaking them creates a legal or trust problem.
   never redeclare the style locally (it used to be copy-pasted into six files
   and silently drifted apart).
 - On `/sponsorship`, Venmo and Cash App link straight to the owner's
-  accounts, and Check by Mail is also offered. The credit-card button
+  accounts. Check by Mail was removed at the owner's request (2027-01-01);
+  don't add it back unless asked. The credit-card button
   (`CardGiving.tsx`) links to the owner's Stripe Payment Link, supplied
   2027-01-01.
 - This version of Next.js may differ from your training data. Check

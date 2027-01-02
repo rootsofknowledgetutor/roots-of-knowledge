@@ -9,6 +9,12 @@ statement of current site content. Where it conflicts with
 
 ---
 
+## 2027-01-01 — Check by Mail removed from Sponsorship
+
+At the owner's request, the Check by Mail box was removed from `/sponsorship`,
+and the section heading and search description no longer mention a mailed
+check. The page now offers credit card, Venmo, and Cash App.
+
 ## 2027-01-01 — Suggested amounts removed from Sponsorship
 
 At the owner's request, the whole "Pick an amount to get started" section and
