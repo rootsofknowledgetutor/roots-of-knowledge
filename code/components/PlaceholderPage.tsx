@@ -22,7 +22,7 @@ export default function PlaceholderPage({
   blurb,
   contactPrompt,
   emailSubject,
-  phone = "310-597-3810",
+  phone = "424-295-4020",
   children,
 }: {
   eyebrowText: string;
@@ -32,7 +32,7 @@ export default function PlaceholderPage({
   contactPrompt: string;
   /** Prefilled subject line for the mailto link, e.g. "Enrollment inquiry" */
   emailSubject: string;
-  /** Phone number for the call button, if it differs from the main line. */
+  /** Phone number for the call button, if a page needs one other than the main line. */
   phone?: string;
   /** Optional sections shown between the intro and the contact card. */
   children?: React.ReactNode;

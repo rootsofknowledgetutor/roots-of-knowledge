@@ -115,7 +115,7 @@ export default function DonateMethods() {
                 Roots of Knowledge Tutoring
               </div>
               <p style={{ margin: "0.4rem 0 0", fontSize: "0.98rem", lineHeight: 1.55, opacity: 0.85 }}>
-                Call <strong style={{ opacity: 1 }}>310-597-3810</strong>{" "}
+                Call <strong style={{ opacity: 1 }}>424-295-4020</strong>{" "}
                 and we&rsquo;ll gladly share our mailing address.
               </p>
             </div>
