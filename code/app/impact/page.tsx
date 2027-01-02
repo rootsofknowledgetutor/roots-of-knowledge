@@ -15,7 +15,7 @@ const testimonials = [
   {
     quote:
       "One of Ms. Carol’s greatest strengths is her ability to recognize that every child learns differently. Rather than using a one-size-fits-all approach, she takes the time to identify each student’s individual strengths, areas for improvement, and unique learning style. She then develops personalized strategies and lesson plans designed to help each child reach their full academic potential.",
-    name: "Christina White",
+    name: "Christina",
   },
   {
     quote:
