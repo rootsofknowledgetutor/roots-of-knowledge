@@ -22,6 +22,7 @@ export default function PlaceholderPage({
   blurb,
   contactPrompt,
   emailSubject,
+  phone = "310-597-3810",
   children,
 }: {
   eyebrowText: string;
@@ -31,6 +32,8 @@ export default function PlaceholderPage({
   contactPrompt: string;
   /** Prefilled subject line for the mailto link, e.g. "Enrollment inquiry" */
   emailSubject: string;
+  /** Phone number for the call button, if it differs from the main line. */
+  phone?: string;
   /** Optional sections shown between the intro and the contact card. */
   children?: React.ReactNode;
 }) {
@@ -144,7 +147,7 @@ export default function PlaceholderPage({
               Email Us
             </HoverLink>
             <HoverLink
-              href="tel:310-597-3810"
+              href={`tel:${phone}`}
               base={{
                 padding: "0.95rem 2.2rem",
                 borderRadius: "999px",
@@ -157,7 +160,7 @@ export default function PlaceholderPage({
               }}
               hover={{ background: "#5a3d1e", color: "var(--color-rokt-light)" }}
             >
-              Call 310-597-3810
+              Call {phone}
             </HoverLink>
           </div>
 

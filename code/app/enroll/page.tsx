@@ -18,6 +18,7 @@ export default function Enroll() {
       blurb="Free reading tutoring for children in grades K–5 across Los Angeles County. Spots are limited — reach out today to see if your child qualifies."
       contactPrompt="Tell us your child's grade and neighborhood, and we'll take it from there."
       emailSubject="Enrollment inquiry — Roots of Knowledge Tutoring"
+      phone="424-295-4020"
     />
   );
 }
