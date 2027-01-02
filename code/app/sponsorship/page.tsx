@@ -81,22 +81,6 @@ export default function Donate() {
             small to make a meaningful difference. Invest in a child today and
             help create a brighter tomorrow&mdash;one reader at a time.
           </p>
-          <p
-            style={{
-              fontFamily: lora,
-              fontSize: "1.35rem",
-              lineHeight: 1.5,
-              margin: 0,
-              color: "#5a3d1e",
-              maxWidth: "640px",
-              textWrap: "pretty",
-            }}
-          >
-            Your sponsorship puts a caring tutor and the right books in front of
-            children who are ready to read. Choose whichever way is easiest for
-            you — every sponsorship goes straight to the children and tutors who
-            need it most.
-          </p>
         </div>
       </section>
 
