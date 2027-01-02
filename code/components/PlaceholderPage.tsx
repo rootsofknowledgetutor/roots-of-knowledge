@@ -27,7 +27,8 @@ export default function PlaceholderPage({
 }: {
   eyebrowText: string;
   title: string;
-  blurb: string;
+  /** Optional intro paragraph under the title. */
+  blurb?: string;
   /** One line above the contact buttons, e.g. "Email or call — we'll take it from there." */
   contactPrompt: string;
   /** Prefilled subject line for the mailto link, e.g. "Enrollment inquiry" */
@@ -62,24 +63,26 @@ export default function PlaceholderPage({
               fontFamily: lora,
               fontSize: "3rem",
               lineHeight: 1.15,
-              margin: "0 0 1.1rem",
+              margin: blurb ? "0 0 1.1rem" : 0,
               color: "#4a3318",
             }}
           >
             {title}
           </h1>
-          <p
-            style={{
-              fontFamily: lora,
-              fontSize: "1.35rem",
-              lineHeight: 1.5,
-              margin: 0,
-              color: "#5a4a32",
-              textWrap: "balance",
-            }}
-          >
-            {blurb}
-          </p>
+          {blurb && (
+            <p
+              style={{
+                fontFamily: lora,
+                fontSize: "1.35rem",
+                lineHeight: 1.5,
+                margin: 0,
+                color: "#5a4a32",
+                textWrap: "balance",
+              }}
+            >
+              {blurb}
+            </p>
+          )}
         </div>
       </section>
 
